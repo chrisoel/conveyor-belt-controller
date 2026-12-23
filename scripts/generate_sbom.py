@@ -1,3 +1,14 @@
+# Project: Conveyor Belt Controller
+# File: scripts/generate_sbom.py
+# Purpose: Writes the software bill of materials (CycloneDX 1.7, JSON).
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """Writes the software bill of materials (CycloneDX 1.7, JSON).
 
 The code on the Pico has no Python packages as dependencies. The SBOM therefore
@@ -19,6 +30,11 @@ REPOSITORY = "https://github.com/chrisoel/conveyor-belt-controller"
 
 
 def build_sbom() -> dict:
+    """Collect the data for the SBOM from the project files.
+
+    Returns:
+        The SBOM as a CycloneDX dictionary.
+    """
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     name, version = project["name"], project["version"]
     reference = f"{name}@{version}"
@@ -70,6 +86,7 @@ def build_sbom() -> dict:
 
 
 def main() -> None:
+    """Write the SBOM file after checking it against the CycloneDX schema."""
     # Imported here so that the tests can use build_sbom() without the library.
     from cyclonedx.schema import SchemaVersion  # noqa: PLC0415
     from cyclonedx.validation.json import JsonStrictValidator  # noqa: PLC0415

@@ -1,3 +1,14 @@
+# Project: Conveyor Belt Controller
+# File: tests/test_belt.py
+# Purpose: Behaviour of the whole belt on the simulated pins, with both drivers.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """Behaviour of the whole belt on the simulated pins, with both drivers."""
 
 import runpy

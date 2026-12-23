@@ -1,3 +1,14 @@
+# Project: Conveyor Belt Controller
+# File: tests/test_motors.py
+# Purpose: Step sequence, soft start and the arithmetic behind the run times.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """Step sequence, soft start and the arithmetic behind the run times."""
 
 import pytest

@@ -17,6 +17,7 @@ pre-commit install
 ```bash
 pre-commit run --all-files         # formatting, ruff, mypy, YAML/TOML
 pytest                             # 100 % line and branch coverage required
+python scripts/update_headers.py   # new file, new version or changed first docstring line
 python scripts/generate_sbom.py    # after changes in conveyor/ or of the version
 ```
 
@@ -45,7 +46,8 @@ package on the real interpreter.
 
 ## Publishing a release
 
-1. Change the version in `pyproject.toml` and `conveyor/__init__.py` (a test
-   compares them), add a section to `CHANGELOG.md`, regenerate the SBOM.
+1. Change the version in `pyproject.toml` (the only place) and add a section with
+   the date to `CHANGELOG.md`. Then run `python scripts/update_headers.py` and
+   `python scripts/generate_sbom.py`; tests check that everything matches.
 2. Push the tag `v<version>`. The workflow `release.yml` packs the files and
    creates the GitHub release.

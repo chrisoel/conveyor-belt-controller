@@ -1,3 +1,16 @@
+# Project: Conveyor Belt Controller
+# File: conveyor/drivers.py
+# Purpose: Two ways to get the coil patterns onto the pins, behind one interface.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# Hardware: Raspberry Pi Pico 2 W, two 28BYJ-48 motors with ULN2003 drivers
+# MicroPython: checked with 1.29.0 (Unix port, simulated pins)
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """Two ways to get the coil patterns onto the pins, behind one interface.
 
 `PioDriver` (default) lets one PIO state machine switch all eight pins in the
@@ -20,21 +33,38 @@ if TYPE_CHECKING:
 
 
 class Driver:
-    """Common interface; a driver runs one `StepPlan` at a time."""
+    """Common interface; a driver runs one `StepPlan` at a time.
+
+    Attributes:
+        steps_done: Half steps of the current or last run.
+        interruptions: How often steps came too late and the soft start was repeated.
+    """
 
     def __init__(self, pins: tuple[int, ...]) -> None:
+        """Set all pins to output, coils off.
+
+        Args:
+            pins: GPIO numbers; bit i of a pattern belongs to pin i.
+        """
         self._pins = [Pin(number, Pin.OUT, value=0) for number in pins]
         self._patterns: tuple[int, ...] = ()
         self._phase = 0
         self._direction = 1
         self._plan: StepPlan | None = None
         self.steps_done = 0
-        self.interruptions = 0  # how often steps came too late and the ramp was restarted
+        self.interruptions = 0
 
     def start(
         self, patterns: tuple[int, ...], phase: int, direction: int, plan: "StepPlan"
     ) -> None:
-        """Begin a run. Bit i of a pattern belongs to pin i, `phase` is the last one shown."""
+        """Begin a run.
+
+        Args:
+            patterns: The eight coil patterns for all pins.
+            phase: Index of the pattern shown last, 0 to 7.
+            direction: 1 or -1, order in which the patterns are used.
+            plan: Speed and number of steps.
+        """
         self._patterns = patterns
         self._phase = phase
         self._direction = direction
@@ -44,14 +74,22 @@ class Driver:
         self._begin(plan)
 
     def service(self) -> bool:
-        """Do what is due now, without waiting. Returns False when all steps are done."""
+        """Do what is due now, without waiting.
+
+        Returns:
+            True while steps are left, False when all are done.
+        """
         return self._plan is not None and self._continue(self._plan)
 
     def idle(self) -> None:
-        """Called between two `service()` calls when there is nothing else to do."""
+        """Wait a moment if the driver has time between two `service()` calls."""
 
     def release(self) -> None:
-        """Switch all coils off, even if Ctrl+C is pressed again meanwhile."""
+        """Switch all coils off, even if Ctrl+C is pressed again meanwhile.
+
+        Raises:
+            KeyboardInterrupt: Ctrl+C was pressed meanwhile; the coils are off.
+        """
         interrupt = None
         while True:
             try:
@@ -92,6 +130,15 @@ class PioDriver(Driver):
     _SWITCH_OFF = 0  # pattern 0, shortest delay
 
     def __init__(self, pins: tuple[int, ...], state_machine: int = 0) -> None:
+        """Set all pins to output, coils off.
+
+        Args:
+            pins: Eight consecutive GPIO numbers in ascending order.
+            state_machine: Number of the PIO state machine to use.
+
+        Raises:
+            ValueError: The pins are not eight consecutive ones.
+        """
         if len(pins) != 8 or tuple(pins) != tuple(range(pins[0], pins[0] + 8)):
             raise ValueError("PioDriver needs eight consecutive pins, use SoftwareDriver")
         super().__init__(pins)
@@ -139,6 +186,7 @@ class PioDriver(Driver):
         self.steps_done = self._queued - waiting
 
     def idle(self) -> None:
+        """Sleep for one millisecond; the queue lasts much longer."""
         time.sleep_ms(1)
 
     def _halt(self) -> None:
@@ -152,6 +200,11 @@ class SoftwareDriver(Driver):
     """Plain Python; `service()` must be called several times per step."""
 
     def __init__(self, pins: tuple[int, ...]) -> None:
+        """Set all pins to output, coils off.
+
+        Args:
+            pins: GPIO numbers in any order.
+        """
         super().__init__(pins)
         self._due = 0
 

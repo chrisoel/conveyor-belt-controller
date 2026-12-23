@@ -1,3 +1,16 @@
+# Project: Conveyor Belt Controller
+# File: tests/conftest.py
+# Purpose: Installs the simulated hardware before the package is imported; common fixtures.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
+"""Installs the simulated hardware before the package is imported; common fixtures."""
+
 import sys
 
 # `mpremote cp -r conveyor :` would otherwise copy __pycache__ to the Pico as well.

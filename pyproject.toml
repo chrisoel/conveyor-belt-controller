@@ -6,6 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+authors = [{ name = "chrisoel" }, { name = "Claude Code (Anthropic)" }]
 dependencies = []
 
 [dependency-groups]
@@ -29,7 +30,7 @@ line-length = 100
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "PTH", "RUF", "PL"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "PTH", "RUF", "PL", "D"]
 ignore = [
     "PLR2004",
     "UP031",  # f-strings with format codes are not needed; % works everywhere
@@ -39,11 +40,15 @@ ignore = [
 "conveyor/pio_program.py" = ["F821"]  # PIO instructions are provided by asm_pio
 "conveyor/*" = ["UP037", "RUF005"]    # quoted annotations avoid circular imports
 "conveyor/belt.py" = ["PLR0913", "PLR0917"]  # called by name: minutes=5, speed=SLOW
-"tests/*" = ["PLR0913"]
+"tests/*" = ["PLR0913", "D1"]
+"typings/*" = ["D"]
 "tests/conftest.py" = ["E402"]
 "tests/test_project.py" = ["E402"]
 "tests/micropython_smoke.py" = ["E402", "I001", "SIM105"]
 "tests/fake_hardware.py" = ["PLR0912", "RUF005"]  # MicroPython has no (a, *b)
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

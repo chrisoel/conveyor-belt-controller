@@ -1,3 +1,14 @@
+# Project: Conveyor Belt Controller
+# File: tests/fake_hardware.py
+# Purpose: Simulated Pico: clock, pins and a PIO state machine, without any hardware.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """Simulated Pico: clock, pins and a PIO state machine, without any hardware.
 
 The PIO program itself is executed instruction by instruction, so the tests see

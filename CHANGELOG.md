@@ -16,6 +16,8 @@ the versions follow [Semantic Versioning](https://semver.org/).
 - A run can also have its own `step_ms`. Giving `speed` and `step_ms` together
   is refused.
 - Example `examples/speeds.py`.
+- Header with purpose, authors, version, date and licence in every Python file,
+  written by `scripts/update_headers.py`; complete docstrings.
 
 ## [0.1.0] – 2026-12-23
 

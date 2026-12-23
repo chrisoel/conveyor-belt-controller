@@ -180,6 +180,10 @@ security in [SECURITY.md](SECURITY.md). [`sbom/`](sbom/conveyor-belt-controller.
 contains a software bill of materials in CycloneDX 1.7 with a checksum of every file
 for the Pico.
 
+## Authors
+
+chrisoel, with Claude Code (Anthropic) as co-author.
+
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The 3D model is published separately

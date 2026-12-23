@@ -1,3 +1,14 @@
+# Project: Conveyor Belt Controller
+# File: tests/micropython_smoke.py
+# Purpose: Runs the package on real MicroPython (Unix port) with simulated pins.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """Runs the package on real MicroPython (Unix port) with simulated pins.
 
     micropython tests/micropython_smoke.py

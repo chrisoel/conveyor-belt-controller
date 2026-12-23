@@ -1,3 +1,16 @@
+# Project: Conveyor Belt Controller
+# File: tests/helpers.py
+# Purpose: Helpers that translate recorded pin levels into motor steps.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
+"""Helpers that translate recorded pin levels into motor steps."""
+
 SEQUENCE = [0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 0b1001]
 
 

@@ -176,6 +176,10 @@ Sicherheit in [SECURITY.md](SECURITY.md) (alle auf Englisch).
 [`sbom/`](sbom/conveyor-belt-controller.cdx.json) enthält eine Stückliste der Software in
 CycloneDX 1.7 mit einer Prüfsumme je Datei für den Pico.
 
+## Autoren
+
+chrisoel, mit Claude Code (Anthropic) als Co-Autor.
+
 ## Lizenz
 
 Der Code steht unter der [MIT-Lizenz](LICENSE). Das 3D-Modell wird getrennt unter

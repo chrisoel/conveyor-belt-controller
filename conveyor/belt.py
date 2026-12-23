@@ -1,3 +1,16 @@
+# Project: Conveyor Belt Controller
+# File: conveyor/belt.py
+# Purpose: The conveyor belt: two motors, run times and components.
+# Author: chrisoel
+# Co-author: Claude Code (Anthropic)
+# Version: 0.2.0
+# Date: 2026-12-23
+# Repository: https://github.com/chrisoel/conveyor-belt-controller
+# Hardware: Raspberry Pi Pico 2 W, two 28BYJ-48 motors with ULN2003 drivers
+# MicroPython: checked with 1.29.0 (Unix port, simulated pins)
+# SPDX-FileCopyrightText: 2026 chrisoel
+# SPDX-License-Identifier: MIT
+
 """The conveyor belt: two motors, run times and components."""
 
 from conveyor.component import Component
@@ -14,7 +27,19 @@ from conveyor.motors import (
 
 
 def duration_ms(seconds: float | None, minutes: float | None, hours: float | None) -> int | None:
-    """Add up the given parts; None if no part is given (continuous run)."""
+    """Add up the parts of a run time.
+
+    Args:
+        seconds: Run time in seconds, or None.
+        minutes: Run time in minutes, or None.
+        hours: Run time in hours, or None.
+
+    Returns:
+        The sum in milliseconds, or None for a continuous run if no part is given.
+
+    Raises:
+        ValueError: A part is negative or not finite, or the sum is 0.
+    """
     total = None
     for value, factor in ((seconds, 1000), (minutes, 60_000), (hours, 3_600_000)):
         if value is None:
@@ -44,6 +69,17 @@ class Conveyor:
         allow_untested_speed: bool = False,
         speed: int | None = None,
     ) -> None:
+        """Prepare the pins; all coils are off afterwards.
+
+        Args:
+            step_ms: Free step time in milliseconds per half step, instead of `speed`.
+            driver_class: `PioDriver` or `SoftwareDriver`.
+            allow_untested_speed: Only warn if `step_ms` is below the tested 1.0 ms.
+            speed: SLOW, NORMAL (default) or FAST.
+
+        Raises:
+            ValueError: Unknown or untested speed, or both `speed` and `step_ms` given.
+        """
         if speed is None and step_ms is None:
             speed = NORMAL
         self._allow_untested = allow_untested_speed
@@ -56,17 +92,24 @@ class Conveyor:
         self._started = False
 
     def __enter__(self) -> "Conveyor":
+        """Return the belt itself for `with Conveyor() as belt`."""
         return self
 
     def __exit__(self, *_exc: object) -> None:
+        """Stop the belt, also after an error."""
         self.stop()
 
     @property
     def running(self) -> bool:
+        """True while the motors are running."""
         return self.motors.running
 
     def add(self, component: Component) -> None:
-        """Add a component; it is then updated together with the motors."""
+        """Add a component; it is then updated together with the motors.
+
+        Args:
+            component: Object derived from `Component`.
+        """
         self._components.append(component)
 
     # --- run and wait -----------------------------------------------------
@@ -80,7 +123,19 @@ class Conveyor:
         speed: int | None = None,
         step_ms: float | None = None,
     ) -> None:
-        """Run and wait until the time is up; without a time until Ctrl+C or `stop()`."""
+        """Run and wait until the time is up; without a time until Ctrl+C or `stop()`.
+
+        Args:
+            direction: FORWARD or BACKWARD.
+            seconds: Run time in seconds.
+            minutes: Run time in minutes, added to the other parts.
+            hours: Run time in hours, added to the other parts.
+            speed: SLOW, NORMAL or FAST; default is the speed of the belt.
+            step_ms: Free step time in milliseconds per half step, instead of `speed`.
+
+        Raises:
+            ValueError: Invalid direction, duration or speed. The belt is stopped then.
+        """
         try:
             self.start(direction, seconds, minutes, hours, speed, step_ms)
             while self.update():
@@ -96,6 +151,18 @@ class Conveyor:
         speed: int | None = None,
         step_ms: float | None = None,
     ) -> None:
+        """Run forward and wait; without a time until Ctrl+C or `stop()`.
+
+        Args:
+            seconds: Run time in seconds.
+            minutes: Run time in minutes, added to the other parts.
+            hours: Run time in hours, added to the other parts.
+            speed: SLOW, NORMAL or FAST; default is the speed of the belt.
+            step_ms: Free step time in milliseconds per half step, instead of `speed`.
+
+        Raises:
+            ValueError: Invalid duration or speed. The belt is stopped then.
+        """
         self.run(FORWARD, seconds, minutes, hours, speed, step_ms)
 
     def run_backward(
@@ -106,6 +173,18 @@ class Conveyor:
         speed: int | None = None,
         step_ms: float | None = None,
     ) -> None:
+        """Run backward and wait; without a time until Ctrl+C or `stop()`.
+
+        Args:
+            seconds: Run time in seconds.
+            minutes: Run time in minutes, added to the other parts.
+            hours: Run time in hours, added to the other parts.
+            speed: SLOW, NORMAL or FAST; default is the speed of the belt.
+            step_ms: Free step time in milliseconds per half step, instead of `speed`.
+
+        Raises:
+            ValueError: Invalid duration or speed. The belt is stopped then.
+        """
         self.run(BACKWARD, seconds, minutes, hours, speed, step_ms)
 
     # --- run alongside your own loop ----------------------------------------
@@ -119,7 +198,21 @@ class Conveyor:
         speed: int | None = None,
         step_ms: float | None = None,
     ) -> None:
-        """Start and return at once; then call `update()` at least every 5 ms."""
+        """Start and return at once; then call `update()` at least every 5 ms.
+
+        A belt that is already running is stopped first.
+
+        Args:
+            direction: FORWARD or BACKWARD.
+            seconds: Run time in seconds.
+            minutes: Run time in minutes, added to the other parts.
+            hours: Run time in hours, added to the other parts.
+            speed: SLOW, NORMAL or FAST; default is the speed of the belt.
+            step_ms: Free step time in milliseconds per half step, instead of `speed`.
+
+        Raises:
+            ValueError: Invalid direction, duration or speed. The belt is stopped then.
+        """
         try:
             step_us = self._step_us
             if speed is not None or step_ms is not None:
@@ -135,7 +228,13 @@ class Conveyor:
             raise
 
     def update(self) -> bool:
-        """Supply the motors and update the components. Returns False when stopped."""
+        """Supply the motors with steps and update the components.
+
+        If a component raises an exception, the belt is stopped and the exception passed on.
+
+        Returns:
+            True while the belt is running, False when it has stopped.
+        """
         try:
             self.motors.service()
             for component in self._components:
