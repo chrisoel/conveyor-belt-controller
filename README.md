@@ -32,7 +32,7 @@ The code belongs to version **V1.0** of the model, not to the earlier V0.7.
 | Stopping with `mpremote soft-reset` | yes, version 1.0 | no |
 | 15 rpm with load | only with the **earlier program** this code is based on | no |
 | `NORMAL` with the PIO driver, 5 min forward and 5 min backward | yes, version 1.0 | yes |
-| Continuous runs over hours | **not yet** | one hour per driver |
+| `NORMAL` with the PIO driver, 1 hour forward and 1 hour backward | yes, version 1.0; motors only slightly warm | one hour per driver |
 
 MicroPython version used: **1.29.0**, on the Pico 2 W and for the tests on the computer.
 

@@ -28,7 +28,7 @@ Der Code gehört zu Version **V1.0** des Modells, nicht zur früheren V0.7.
 | Anhalten mit `mpremote soft-reset` | ja, Version 1.0 | nein |
 | 15 U/min mit Last | nur mit dem **früheren Programm**, auf dem dieser Code beruht | nein |
 | `NORMAL` mit PIO-Treiber, 5 min vorwärts und 5 min rückwärts | ja, Version 1.0 | ja |
-| Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
+| `NORMAL` mit PIO-Treiber, 1 Stunde vorwärts und 1 Stunde rückwärts | ja, Version 1.0; Motoren nur leicht warm | eine Stunde je Treiber |
 
 Verwendete MicroPython-Version: **1.29.0**, auf dem Pico 2 W und für die Tests am Rechner.
 

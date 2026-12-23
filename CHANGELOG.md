@@ -17,7 +17,10 @@ features and fixes.
 - Version 1.0 tried on the real belt, 6 s forward and backward each: `SLOW`,
   `NORMAL` and `FAST` with the PIO driver, `NORMAL` with the software driver;
   also stopping with `mpremote soft-reset` and `NORMAL` for 5 min in each
-  direction. Runs over hours are still open.
+  direction.
+- Continuous run on the real belt: `NORMAL` with the PIO driver for 1 hour forward
+  and 1 hour backward. 2,999,939 half steps each way (12.2 rpm), no jam, motors only
+  slightly warm.
 
 ## [1.0] – 2026-12-23
 
