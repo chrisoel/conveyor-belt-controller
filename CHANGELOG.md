@@ -9,7 +9,8 @@ features and fixes.
 ## [1.0] – 2026-12-23
 
 First published version. The code does the same as 0.2.0; the READMEs now contain a
-donation link with a QR code.
+donation link with a QR code and link to the 3D model on Printables. The code belongs
+to version V1.0 of the model, not to V0.7.
 
 Tried on the real belt: PIO driver at 12 rpm, 10 s forward and 10 s backward
 (with 0.1.0). Not yet tried there: `SLOW` and `FAST`, the software driver,

@@ -24,6 +24,7 @@ dev = [
 
 [project.urls]
 Repository = "https://github.com/chrisoel/conveyor-belt-controller"
+"3D model" = "https://www.printables.com/model/1953231-conveyor-belt-modular-3d-printed-training-model-fo"
 
 [tool.ruff]
 line-length = 100

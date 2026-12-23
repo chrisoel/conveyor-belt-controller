@@ -21,6 +21,11 @@
         {
           "type": "vcs",
           "url": "https://github.com/chrisoel/conveyor-belt-controller"
+        },
+        {
+          "type": "website",
+          "url": "https://www.printables.com/model/1953231-conveyor-belt-modular-3d-printed-training-model-fo",
+          "comment": "3D model V1.0 that this code belongs to"
         }
       ]
     }

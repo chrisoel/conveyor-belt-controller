@@ -26,7 +26,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "sbom" / "conveyor-belt-controller.cdx.json"
-REPOSITORY = "https://github.com/chrisoel/conveyor-belt-controller"
 
 
 def build_sbom() -> dict:
@@ -75,7 +74,14 @@ def build_sbom() -> dict:
                 "version": version,
                 "description": project["description"],
                 "licenses": licence,
-                "externalReferences": [{"type": "vcs", "url": REPOSITORY}],
+                "externalReferences": [
+                    {"type": "vcs", "url": project["urls"]["Repository"]},
+                    {
+                        "type": "website",
+                        "url": project["urls"]["3D model"],
+                        "comment": "3D model V1.0 that this code belongs to",
+                    },
+                ],
             }
         },
         "components": [*files, firmware],

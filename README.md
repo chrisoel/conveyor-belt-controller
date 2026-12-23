@@ -9,6 +9,10 @@
 MicroPython code for the 3D-printed **Conveyor Belt V1.0**, a training model for
 technicians. A Raspberry Pi Pico 2 W drives two 28BYJ-48 stepper motors in lockstep.
 
+**🖨️ Print files and assembly guide: [Conveyor Belt on Printables](https://www.printables.com/model/1953231-conveyor-belt-modular-3d-printed-training-model-fo)**
+
+The code belongs to version **V1.0** of the model, not to the earlier V0.7.
+
 - Run forward or backward, continuously or for seconds, minutes or hours
 - Three fixed speeds: slow, normal, fast
 - Both motors switched in the same clock cycle by the Pico's PIO
@@ -195,4 +199,5 @@ alt="QR code for buymeacoffee.com/choebs" width="160"></a>
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The 3D model is published separately
+on [Printables](https://www.printables.com/model/1953231-conveyor-belt-modular-3d-printed-training-model-fo)
 under CC BY-NC-SA 4.0.
