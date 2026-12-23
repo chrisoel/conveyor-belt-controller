@@ -16,8 +16,11 @@ Techniker. Ein Raspberry Pi Pico 2 W treibt zwei Schrittmotoren 28BYJ-48 im Glei
 | | Echtes Band | Simulation |
 | --- | --- | --- |
 | Schrittfolge, Gegenlauf von Motor 2, sanfter Anlauf, 12 und 15 U/min | ja, mit dem **früheren Programm**, auf dem dieser Code beruht | ja |
-| **Dieser Code** (Version 0.2.0), PIO- und Softwaretreiber | **noch nicht** | ja |
+| **Dieser Code** mit PIO-Treiber bei 12 U/min, 10 s vorwärts und 10 s rückwärts | ja, Version 0.1.0 | ja |
+| `SLOW` und `FAST` mit diesem Code | **noch nicht** | ja |
+| Softwaretreiber | **noch nicht** | ja |
 | Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
+| Anhalten mit `mpremote soft-reset` | **noch nicht** | nein |
 
 Bleib bei den ersten Läufen am Band. Es ist ein Trainingsmodell; der Stopp in der
 Software ist **kein Not-Halt**. Sicher steht das Band erst, wenn die

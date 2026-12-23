@@ -19,7 +19,8 @@ the versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.1.0] – 2026-12-23
 
-First version. Tested with simulated hardware only, not yet on the real belt.
+First version. Tried on the real belt with the PIO driver at 12 rpm, 10 s forward
+and 10 s backward; everything else with simulated hardware only.
 
 ### Added
 

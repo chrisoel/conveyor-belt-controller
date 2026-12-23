@@ -20,8 +20,11 @@ technicians. A Raspberry Pi Pico 2 W drives two 28BYJ-48 stepper motors in locks
 | | Real belt | Simulation |
 | --- | --- | --- |
 | Step sequence, opposite direction of motor 2, soft start, 12 and 15 rpm | yes, with the **earlier program** this code is based on | yes |
-| **This code** (version 0.2.0), PIO and software driver | **not yet** | yes |
+| **This code** with the PIO driver at 12 rpm, 10 s forward and 10 s backward | yes, version 0.1.0 | yes |
+| `SLOW` and `FAST` with this code | **not yet** | yes |
+| Software driver | **not yet** | yes |
 | Continuous runs over hours | **not yet** | one hour per driver |
+| Stopping with `mpremote soft-reset` | **not yet** | no |
 
 Please stay with the belt during the first runs. This is a training model;
 stopping in software is **not an emergency stop**. To stop reliably, switch off
