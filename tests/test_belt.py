@@ -8,7 +8,7 @@ import pytest
 from fake_hardware import TICKS_PERIOD
 from helpers import phases, press_ctrl_c, steps
 
-from conveyor import BACKWARD, FORWARD, Component, Conveyor
+from conveyor import BACKWARD, FAST, FORWARD, NORMAL, SLOW, Component, Conveyor
 from conveyor.drivers import Driver, PioDriver, SoftwareDriver
 
 SECOND = 1_000_000
@@ -205,6 +205,70 @@ def test_untested_speed_is_refused_and_nothing_moves(board):
     assert board.history == []
 
 
+def step_time(board):
+    """Time between the last two steps in microseconds."""
+    times = [time_us for time_us, _ in steps(board)]
+    return times[-1] - times[-2]
+
+
+SPEEDS = [
+    ({}, 1200),
+    ({"speed": SLOW}, 2400),
+    ({"speed": NORMAL}, 1200),
+    ({"speed": FAST}, 1000),
+    ({"step_ms": 2.0}, 2000),
+]
+
+
+@pytest.mark.parametrize(("choice", "expected_us"), SPEEDS)
+def test_speed_of_the_belt(board, choice, expected_us):
+    Conveyor(**choice).run_forward(seconds=1)
+    assert step_time(board) == expected_us
+
+
+@pytest.mark.parametrize("run", ["run_forward", "run_backward"])
+@pytest.mark.parametrize(("choice", "expected_us"), SPEEDS)
+def test_speed_of_a_single_run(board, driver_class, run, choice, expected_us):
+    belt = Conveyor(driver_class=driver_class)
+    getattr(belt, run)(seconds=1, **choice)
+    assert step_time(board) == pytest.approx(expected_us, abs=100)
+    assert board.levels == 0
+
+
+def test_speed_of_a_run_does_not_change_the_next_one(board):
+    belt = Conveyor(speed=SLOW)
+    belt.run_forward(seconds=1, speed=FAST)
+    assert step_time(board) == 1000
+    belt.run_forward(seconds=1)
+    assert step_time(board) == 2400
+
+
+@pytest.mark.parametrize(
+    ("choice", "message"),
+    [
+        ({"speed": FAST, "step_ms": 1.0}, "not both"),
+        ({"speed": 4}, "SLOW, NORMAL or FAST"),
+        ({"speed": 1.2}, "SLOW, NORMAL or FAST"),
+        ({"step_ms": 0.85}, "tested limit"),
+    ],
+)
+def test_wrong_speeds_are_refused_and_the_belt_stops(board, choice, message):
+    with pytest.raises(ValueError, match=message):
+        Conveyor(**choice)
+    belt = Conveyor()
+    belt.start(FORWARD)
+    with pytest.raises(ValueError, match=message):
+        belt.start(FORWARD, **choice)
+    assert not belt.running
+    assert board.levels == 0
+
+
+def test_untested_speed_for_one_run_needs_the_permission_of_the_belt(board, capsys):
+    Conveyor(allow_untested_speed=True).run_forward(seconds=1, step_ms=0.9)
+    assert step_time(board) == 900
+    assert "WARNING" in capsys.readouterr().out
+
+
 class Recorder(Component):
     def __init__(self, stop_after=None, fail=False):
         self.calls = []
@@ -276,11 +340,12 @@ def test_driver_base_class_is_only_an_interface():
         driver._continue(None)
 
 
-def test_example_runs(board, monkeypatch, capsys):
+@pytest.mark.parametrize(("name", "duration"), [("commissioning.py", 21), ("speeds.py", 33)])
+def test_example_runs(board, monkeypatch, capsys, name, duration):
     monkeypatch.setattr("time.sleep", lambda seconds: board.advance(seconds * SECOND))
-    example = Path(__file__).parent.parent / "examples" / "commissioning.py"
+    example = Path(__file__).parent.parent / "examples" / name
     runpy.run_path(str(example))
-    assert board.elapsed == pytest.approx(21 * SECOND, abs=20_000)
+    assert board.elapsed == pytest.approx(duration * SECOND, abs=20_000)
     assert board.levels == 0
     assert "Done" in capsys.readouterr().out
 

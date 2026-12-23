@@ -6,9 +6,9 @@
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "conveyor-belt-controller@0.1.0",
+      "bom-ref": "conveyor-belt-controller@0.2.0",
       "name": "conveyor-belt-controller",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "MicroPython controller for the 3D-printed Conveyor Belt V1.0: two 28BYJ-48 stepper motors on a Raspberry Pi Pico 2 W.",
       "licenses": [
         {
@@ -33,7 +33,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bfb35f596ca57ea6b15b7699c7d3811e60b37c16c2d881d3bac784b818f3ec31"
+          "content": "4432361d3d1c59b1e1c6e11176c39a0d3071057f60377cb86d49a647b57e1a49"
         }
       ],
       "licenses": [
@@ -51,7 +51,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b9a9ac8ae44359bc4d574b3e6429085867ec9a8e6e695010008737eb4fcd5081"
+          "content": "9cf7210ab7d4baf660f5b0a8f6019aa02f5a5b93e6056d56e0b6a922fde3e24e"
         }
       ],
       "licenses": [
@@ -105,7 +105,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "31638835ad27f2bd17d2ca016814c44e1cda9f06dba0b24d7c0761c68fb1fa70"
+          "content": "37f79bbdc4130c84678fe32e3689923a824aed3e8fea0d84f4c7e34b1c03287d"
         }
       ],
       "licenses": [
@@ -157,7 +157,7 @@
   ],
   "dependencies": [
     {
-      "ref": "conveyor-belt-controller@0.1.0",
+      "ref": "conveyor-belt-controller@0.2.0",
       "dependsOn": [
         "conveyor/__init__.py",
         "conveyor/belt.py",

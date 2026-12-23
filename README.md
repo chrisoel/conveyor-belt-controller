@@ -10,6 +10,7 @@ MicroPython code for the 3D-printed **Conveyor Belt V1.0**, a training model for
 technicians. A Raspberry Pi Pico 2 W drives two 28BYJ-48 stepper motors in lockstep.
 
 - Run forward or backward, continuously or for seconds, minutes or hours
+- Three fixed speeds: slow, normal, fast
 - Both motors switched in the same clock cycle by the Pico's PIO
 - All coils off after the end, a stop, Ctrl+C or an error
 - Object-oriented, so that sensors, lights or a gripper can be added later
@@ -19,7 +20,7 @@ technicians. A Raspberry Pi Pico 2 W drives two 28BYJ-48 stepper motors in locks
 | | Real belt | Simulation |
 | --- | --- | --- |
 | Step sequence, opposite direction of motor 2, soft start, 12 and 15 rpm | yes, with the **earlier program** this code is based on | yes |
-| **This code** (version 0.1.0), PIO and software driver | **not yet** | yes |
+| **This code** (version 0.2.0), PIO and software driver | **not yet** | yes |
 | Continuous runs over hours | **not yet** | one hour per driver |
 
 Please stay with the belt during the first runs. This is a training model;
@@ -88,18 +89,27 @@ Leave the prompt with Ctrl+X.
 
 ## Speed
 
-| `step_ms` | Speed | Result on the real belt (earlier program) |
-| --- | --- | --- |
-| 1.2 (default) | 12 rpm, about 12 mm/s | works both ways |
-| 1.0 | 15 rpm | works both ways with load: **the limit** |
-| 0.85 | 17 rpm | forward only |
-| 0.77 | 19 rpm | belt stalls with load |
+| `speed` | `step_ms` | Speed | Result on the real belt (earlier program) |
+| --- | --- | --- | --- |
+| `SLOW` | 2.4 | 6 rpm, about 6 mm/s | **not tried yet** |
+| `NORMAL` (default) | 1.2 | 12 rpm, about 12 mm/s | works both ways |
+| `FAST` | 1.0 | 15 rpm, about 15 mm/s | works both ways with load: **the limit** |
+| – | 0.85 | 17 rpm | forward only |
+| – | 0.77 | 19 rpm | belt stalls with load |
 
 ```python
-belt = Conveyor(step_ms=1.0)
+from conveyor import FAST, SLOW, Conveyor
+
+belt = Conveyor(speed=SLOW)  # for all runs
+belt.run_forward(speed=FAST, seconds=30)  # only for this run
+belt.run_backward(seconds=30)  # slow again
 ```
 
-Values below 1.0 are refused. `Conveyor(step_ms=0.9, allow_untested_speed=True)`
+All three one after the other: `mpremote run examples/speeds.py`
+
+Other speeds are possible with `step_ms` (milliseconds per half step) in the same
+places, for example `Conveyor(step_ms=2.0)`. Use either `speed` or `step_ms`, not
+both. Values below 1.0 are refused; `Conveyor(step_ms=0.9, allow_untested_speed=True)`
 only prints a warning instead.
 
 ## Using it in your own program

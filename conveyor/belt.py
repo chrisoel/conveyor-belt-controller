@@ -4,12 +4,12 @@ from conveyor.component import Component
 from conveyor.drivers import Driver, PioDriver
 from conveyor.motors import (
     BACKWARD,
-    DEFAULT_STEP_MS,
     FORWARD,
+    NORMAL,
     MotorGroup,
     StepperMotor,
     StepPlan,
-    step_time_us,
+    choose_step_us,
 )
 
 
@@ -32,15 +32,22 @@ class Conveyor:
 
     The motors sit diagonally opposite each other, therefore motor 2 turns the
     other way round. Leaving a `with` block always switches the coils off.
+
+    The speed is SLOW, NORMAL (default) or FAST, or a free `step_ms`. Every run
+    can choose its own; without one it uses the speed given here.
     """
 
     def __init__(
         self,
-        step_ms: float = DEFAULT_STEP_MS,
+        step_ms: float | None = None,
         driver_class: type[Driver] = PioDriver,
         allow_untested_speed: bool = False,
+        speed: int | None = None,
     ) -> None:
-        self._step_us = step_time_us(step_ms, allow_untested_speed)
+        if speed is None and step_ms is None:
+            speed = NORMAL
+        self._allow_untested = allow_untested_speed
+        self._step_us = choose_step_us(speed, step_ms, allow_untested_speed)
         self.motors = MotorGroup(
             (StepperMotor((0, 1, 2, 3)), StepperMotor((4, 5, 6, 7), inverted=True)),
             driver_class,
@@ -70,10 +77,12 @@ class Conveyor:
         seconds: float | None = None,
         minutes: float | None = None,
         hours: float | None = None,
+        speed: int | None = None,
+        step_ms: float | None = None,
     ) -> None:
         """Run and wait until the time is up; without a time until Ctrl+C or `stop()`."""
         try:
-            self.start(direction, seconds, minutes, hours)
+            self.start(direction, seconds, minutes, hours, speed, step_ms)
             while self.update():
                 self.motors.driver.idle()
         finally:
@@ -84,16 +93,20 @@ class Conveyor:
         seconds: float | None = None,
         minutes: float | None = None,
         hours: float | None = None,
+        speed: int | None = None,
+        step_ms: float | None = None,
     ) -> None:
-        self.run(FORWARD, seconds, minutes, hours)
+        self.run(FORWARD, seconds, minutes, hours, speed, step_ms)
 
     def run_backward(
         self,
         seconds: float | None = None,
         minutes: float | None = None,
         hours: float | None = None,
+        speed: int | None = None,
+        step_ms: float | None = None,
     ) -> None:
-        self.run(BACKWARD, seconds, minutes, hours)
+        self.run(BACKWARD, seconds, minutes, hours, speed, step_ms)
 
     # --- run alongside your own loop ----------------------------------------
 
@@ -103,10 +116,15 @@ class Conveyor:
         seconds: float | None = None,
         minutes: float | None = None,
         hours: float | None = None,
+        speed: int | None = None,
+        step_ms: float | None = None,
     ) -> None:
         """Start and return at once; then call `update()` at least every 5 ms."""
         try:
-            plan = StepPlan(self._step_us, duration_ms(seconds, minutes, hours))
+            step_us = self._step_us
+            if speed is not None or step_ms is not None:
+                step_us = choose_step_us(speed, step_ms, self._allow_untested)
+            plan = StepPlan(step_us, duration_ms(seconds, minutes, hours))
             self.stop()
             self._started = True
             for component in self._components:

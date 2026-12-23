@@ -6,6 +6,7 @@ MicroPython-Code für das 3D-gedruckte **Förderband V1.0**, ein Trainingsmodell
 Techniker. Ein Raspberry Pi Pico 2 W treibt zwei Schrittmotoren 28BYJ-48 im Gleichtakt an.
 
 - Vorwärts oder rückwärts, im Dauerlauf oder für Sekunden, Minuten oder Stunden
+- Drei feste Geschwindigkeitsstufen: langsam, normal, schnell
 - Beide Motoren werden über die PIO des Pico im selben Takt geschaltet
 - Alle Spulen stromlos nach Ende, Stopp, Strg+C oder Fehler
 - Objektorientiert, damit später Sensoren, Ampel oder Greifer dazukommen können
@@ -15,7 +16,7 @@ Techniker. Ein Raspberry Pi Pico 2 W treibt zwei Schrittmotoren 28BYJ-48 im Glei
 | | Echtes Band | Simulation |
 | --- | --- | --- |
 | Schrittfolge, Gegenlauf von Motor 2, sanfter Anlauf, 12 und 15 U/min | ja, mit dem **früheren Programm**, auf dem dieser Code beruht | ja |
-| **Dieser Code** (Version 0.1.0), PIO- und Softwaretreiber | **noch nicht** | ja |
+| **Dieser Code** (Version 0.2.0), PIO- und Softwaretreiber | **noch nicht** | ja |
 | Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
 
 Bleib bei den ersten Läufen am Band. Es ist ein Trainingsmodell; der Stopp in der
@@ -84,18 +85,27 @@ Mit Strg+X verlässt du die Eingabezeile.
 
 ## Tempo
 
-| `step_ms` | Tempo | Ergebnis am echten Band (früheres Programm) |
-| --- | --- | --- |
-| 1.2 (Standard) | 12 U/min, rund 12 mm/s | läuft in beide Richtungen |
-| 1.0 | 15 U/min | läuft mit Last in beide Richtungen: **die Grenze** |
-| 0.85 | 17 U/min | nur vorwärts |
-| 0.77 | 19 U/min | das Band bleibt mit Last stehen |
+| Stufe | `speed` | `step_ms` | Tempo | Ergebnis am echten Band (früheres Programm) |
+| --- | --- | --- | --- | --- |
+| langsam | `SLOW` | 2.4 | 6 U/min, rund 6 mm/s | **noch nicht erprobt** |
+| normal (Standard) | `NORMAL` | 1.2 | 12 U/min, rund 12 mm/s | läuft in beide Richtungen |
+| schnell | `FAST` | 1.0 | 15 U/min, rund 15 mm/s | läuft mit Last in beide Richtungen: **die Grenze** |
+| – | – | 0.85 | 17 U/min | nur vorwärts |
+| – | – | 0.77 | 19 U/min | das Band bleibt mit Last stehen |
 
 ```python
-belt = Conveyor(step_ms=1.0)
+from conveyor import FAST, SLOW, Conveyor
+
+belt = Conveyor(speed=SLOW)  # für alle Läufe
+belt.run_forward(speed=FAST, seconds=30)  # nur für diesen Lauf
+belt.run_backward(seconds=30)  # wieder langsam
 ```
 
-Werte unter 1.0 werden abgelehnt. `Conveyor(step_ms=0.9, allow_untested_speed=True)`
+Alle drei nacheinander: `mpremote run examples/speeds.py`
+
+Andere Tempi gehen an denselben Stellen mit `step_ms` (Millisekunden je Halbschritt),
+zum Beispiel `Conveyor(step_ms=2.0)`. Gib entweder `speed` oder `step_ms` an, nicht
+beides. Werte unter 1.0 werden abgelehnt; `Conveyor(step_ms=0.9, allow_untested_speed=True)`
 gibt stattdessen nur eine Warnung aus.
 
 ## Im eigenen Programm

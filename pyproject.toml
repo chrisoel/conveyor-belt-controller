@@ -1,6 +1,6 @@
 [project]
 name = "conveyor-belt-controller"
-version = "0.1.0"
+version = "0.2.0"
 description = "MicroPython controller for the 3D-printed Conveyor Belt V1.0: two 28BYJ-48 stepper motors on a Raspberry Pi Pico 2 W."
 readme = "README.md"
 license = "MIT"
@@ -38,6 +38,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "conveyor/pio_program.py" = ["F821"]  # PIO instructions are provided by asm_pio
 "conveyor/*" = ["UP037", "RUF005"]    # quoted annotations avoid circular imports
+"conveyor/belt.py" = ["PLR0913", "PLR0917"]  # called by name: minutes=5, speed=SLOW
 "tests/*" = ["PLR0913"]
 "tests/conftest.py" = ["E402"]
 "tests/test_project.py" = ["E402"]

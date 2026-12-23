@@ -5,6 +5,18 @@ the versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] – 2026-12-23
+
+### Added
+
+- Fixed speeds `SLOW` (6 rpm), `NORMAL` (12 rpm, default) and `FAST` (15 rpm),
+  for the belt (`Conveyor(speed=SLOW)`) or for one run
+  (`belt.run_forward(speed=FAST, seconds=30)`). `SLOW` has not been tried on the
+  real belt yet.
+- A run can also have its own `step_ms`. Giving `speed` and `step_ms` together
+  is refused.
+- Example `examples/speeds.py`.
+
 ## [0.1.0] – 2026-12-23
 
 First version. Tested with simulated hardware only, not yet on the real belt.

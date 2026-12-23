@@ -16,7 +16,7 @@ fake_hardware.install()
 board = fake_hardware.board
 board.record = lambda time_us: None  # the history would fill the small heap
 
-from conveyor import BACKWARD, FORWARD, Component, Conveyor
+from conveyor import BACKWARD, FAST, FORWARD, SLOW, Component, Conveyor
 from conveyor.drivers import PioDriver, SoftwareDriver
 
 
@@ -33,8 +33,8 @@ def press_ctrl_c():
 for driver_class in (PioDriver, SoftwareDriver):
     board.reset()
     belt = Conveyor(driver_class=driver_class)
-    belt.run_forward(seconds=1)
-    belt.run(BACKWARD, minutes=0.01)
+    belt.run_forward(seconds=1, speed=FAST)
+    belt.run(BACKWARD, minutes=0.01, speed=SLOW)
     assert abs(board.elapsed - 1_600_000) < 10_000, board.elapsed
     assert board.levels == 0
 

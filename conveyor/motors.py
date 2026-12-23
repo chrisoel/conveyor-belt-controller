@@ -12,9 +12,19 @@ BACKWARD = -1
 
 HALF_STEPS_PER_REV = 4096  # output shaft of the 28BYJ-48, half-step mode
 
-DEFAULT_STEP_MS = 1.2  # 12 rpm
 FASTEST_TESTED_STEP_MS = 1.0  # 15 rpm: works both ways with load on the real belt
 SLOWEST_STEP_MS = 100.0
+
+# Fixed speeds, to be used like FORWARD and BACKWARD.
+SLOW = 1
+NORMAL = 2
+FAST = 3
+
+SPEED_STEP_MS = {
+    SLOW: 2.4,  # 6 rpm, not yet tried on the real belt
+    NORMAL: 1.2,  # 12 rpm
+    FAST: FASTEST_TESTED_STEP_MS,  # 15 rpm
+}
 
 # Coil patterns of one motor; bit 0 is IN1, bit 3 is IN4.
 HALF_STEPS = (0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 0b1001)
@@ -39,6 +49,17 @@ def step_time_us(step_ms: float, allow_untested: bool = False) -> int:
             raise ValueError(message)
         print("WARNING: " + message + ", the belt may stall")
     return step_us
+
+
+def choose_step_us(speed: int | None, step_ms: float | None, allow_untested: bool = False) -> int:
+    """Step time in microseconds from either a fixed speed or a free step time."""
+    if step_ms is not None:
+        if speed is not None:
+            raise ValueError("give either speed or step_ms, not both")
+        return step_time_us(step_ms, allow_untested)
+    if speed not in SPEED_STEP_MS:
+        raise ValueError("speed must be SLOW, NORMAL or FAST")
+    return step_time_us(SPEED_STEP_MS[speed])
 
 
 class StepPlan:
