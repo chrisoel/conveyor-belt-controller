@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+the versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] – 2026-12-23
+
+First version. Tested with simulated hardware only, not yet on the real belt.
+
+### Added
+
+- `Conveyor`: run forward or backward continuously or for seconds, minutes or
+  hours; stop at any time; all coils off after every run, stop, Ctrl+C or error.
+- `conveyor.motors`: motor module, both motors in lockstep with a soft start.
+- `PioDriver` (default) and `SoftwareDriver` behind the same interface.
+- Speeds above the tested limit of 15 rpm are refused.
+- `Component` as the base class for later sensors, lights and grippers.

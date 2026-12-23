@@ -1,0 +1,172 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "conveyor-belt-controller@0.1.0",
+      "name": "conveyor-belt-controller",
+      "version": "0.1.0",
+      "description": "MicroPython controller for the 3D-printed Conveyor Belt V1.0: two 28BYJ-48 stepper motors on a Raspberry Pi Pico 2 W.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/chrisoel/conveyor-belt-controller"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "conveyor/__init__.py",
+      "name": "conveyor/__init__.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfb35f596ca57ea6b15b7699c7d3811e60b37c16c2d881d3bac784b818f3ec31"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "conveyor/belt.py",
+      "name": "conveyor/belt.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b9a9ac8ae44359bc4d574b3e6429085867ec9a8e6e695010008737eb4fcd5081"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "conveyor/component.py",
+      "name": "conveyor/component.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f8df62f67c6c99cb5fc2a46b174b19039cefd92d7c57650432b8da483f17a3a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "conveyor/drivers.py",
+      "name": "conveyor/drivers.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd42169b47a47ff15387198929a6802b201b854f41426941c5318f558f355b8e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "conveyor/motors.py",
+      "name": "conveyor/motors.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31638835ad27f2bd17d2ca016814c44e1cda9f06dba0b24d7c0761c68fb1fa70"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "conveyor/pio_program.py",
+      "name": "conveyor/pio_program.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae5c29e779b690e0af3efc113ed28f44d93049161eaf95f6f99b9827f3ef9975"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "firmware",
+      "bom-ref": "micropython",
+      "name": "micropython",
+      "description": "Required on the Pico 2 W, not part of this repository.",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://micropython.org/download/RPI_PICO2_W/"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "conveyor-belt-controller@0.1.0",
+      "dependsOn": [
+        "conveyor/__init__.py",
+        "conveyor/belt.py",
+        "conveyor/component.py",
+        "conveyor/drivers.py",
+        "conveyor/motors.py",
+        "conveyor/pio_program.py",
+        "micropython"
+      ]
+    }
+  ]
+}

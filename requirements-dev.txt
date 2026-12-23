@@ -1,0 +1,12 @@
+# Development tools: tests, coverage, linter, type checking, SBOM.
+# Installation: pip install -r requirements-dev.txt
+# The code on the Pico needs nothing but the MicroPython firmware.
+
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+mypy==2.5.0
+mpy-cross==1.29.0.post2
+pre-commit==4.7.0
+pip-audit==2.10.1
+cyclonedx-python-lib[json-validation]==11.14.0

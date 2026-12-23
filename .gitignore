@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.mpy
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+# May contain Wi-Fi credentials; never publish
+secrets.py
+wifi_config.py
+.DS_Store
+.idea/
+.vscode/
+.claude/

@@ -1,0 +1,44 @@
+name: Release
+
+# When a tag v* is pushed, packs the files for the Pico and the SBOM and
+# creates the GitHub release with the matching section from CHANGELOG.md.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # create the release and attach files
+      id-token: write  # sign the provenance attestation
+      attestations: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Version must match the tag
+        run: grep -qx "version = \"${TAG#v}\"" pyproject.toml
+      - name: Pack
+        run: |
+          mkdir assets
+          zip -r assets/conveyor-belt-controller.zip conveyor examples README.md README.de.md LICENSE
+          cp sbom/conveyor-belt-controller.cdx.json assets/
+          cd assets && sha256sum -- * > SHA256SUMS
+      - name: Build provenance attestation
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: assets/*
+      - name: Create the release
+        run: |
+          awk -v v="${TAG#v}" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          gh release create "$TAG" assets/* --title "Version ${TAG#v}" --notes-file notes.md

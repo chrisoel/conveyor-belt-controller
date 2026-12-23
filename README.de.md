@@ -1,0 +1,169 @@
+# Steuerung für das Förderband
+
+[English](README.md) · **Deutsch**
+
+MicroPython-Code für das 3D-gedruckte **Förderband V1.0**, ein Trainingsmodell für
+Techniker. Ein Raspberry Pi Pico 2 W treibt zwei Schrittmotoren 28BYJ-48 im Gleichtakt an.
+
+- Vorwärts oder rückwärts, im Dauerlauf oder für Sekunden, Minuten oder Stunden
+- Beide Motoren werden über die PIO des Pico im selben Takt geschaltet
+- Alle Spulen stromlos nach Ende, Stopp, Strg+C oder Fehler
+- Objektorientiert, damit später Sensoren, Ampel oder Greifer dazukommen können
+
+## ⚠️ Was erprobt ist
+
+| | Echtes Band | Simulation |
+| --- | --- | --- |
+| Schrittfolge, Gegenlauf von Motor 2, sanfter Anlauf, 12 und 15 U/min | ja, mit dem **früheren Programm**, auf dem dieser Code beruht | ja |
+| **Dieser Code** (Version 0.1.0), PIO- und Softwaretreiber | **noch nicht** | ja |
+| Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
+
+Bleib bei den ersten Läufen am Band. Es ist ein Trainingsmodell; der Stopp in der
+Software ist **kein Not-Halt**. Sicher steht das Band erst, wenn die
+5-V-Versorgung abgeschaltet ist.
+
+## Verdrahtung
+
+| Pico 2 W | ULN2003-Platine | Motor |
+| --- | --- | --- |
+| GP0, GP1, GP2, GP3 | IN1, IN2, IN3, IN4 | Motor 1 |
+| GP4, GP5, GP6, GP7 | IN1, IN2, IN3, IN4 | Motor 2 |
+| GND | − beider Platinen und des 5-V-Netzteils | |
+
+- Die Motoren bekommen ihre 5 V aus einem **eigenen Netzteil** (5 V, 2 A), nicht vom Pico.
+- Der Pico wird über USB versorgt. Alle GND müssen verbunden sein.
+- Nimm die **5-V-Ausführung** des 28BYJ-48.
+- Die Motoren sitzen diagonal gegenüber, darum muss Motor 2 andersherum drehen.
+  Das erledigt der Code; keine Leitungen tauschen.
+
+## Aufspielen
+
+1. [MicroPython für den Pico 2 W](https://micropython.org/download/RPI_PICO2_W/) installieren.
+2. Das Übertragungsprogramm auf dem Rechner installieren: `pip install mpremote`
+3. Dieses Repository herunterladen, ein Terminal in seinem Ordner öffnen und das Paket kopieren:
+
+   ```bash
+   mpremote cp -r conveyor :
+   ```
+
+Es gibt kein `main.py`: Nichts bewegt sich, bevor du es startest.
+
+## Erster Lauf
+
+Vorwärts und rückwärts, je 10 Sekunden:
+
+```bash
+mpremote run examples/commissioning.py
+```
+
+Ein Befehl je Lauf:
+
+```bash
+mpremote exec "from conveyor import Conveyor; Conveyor().run_forward(seconds=30)"
+mpremote exec "from conveyor import Conveyor; Conveyor().run_backward(minutes=5)"
+```
+
+> **Strg+C beendet bei `mpremote exec` und `mpremote run` nur das Programm auf dem
+> Rechner. Das Band läuft weiter.** Anhalten mit `mpremote soft-reset`.
+
+Für den Dauerlauf nimm die Eingabezeile des Pico, dort hält Strg+C das Band an.
+`mpremote` starten und eingeben:
+
+```python
+from conveyor import BACKWARD, FORWARD, Conveyor
+
+belt = Conveyor()
+belt.run_forward()  # vorwärts bis Strg+C
+belt.run_backward()  # rückwärts bis Strg+C
+belt.run(FORWARD, seconds=30)
+belt.run(BACKWARD, minutes=5)
+belt.run(FORWARD, hours=1, minutes=30)  # die Angaben werden addiert
+```
+
+Mit Strg+X verlässt du die Eingabezeile.
+
+## Tempo
+
+| `step_ms` | Tempo | Ergebnis am echten Band (früheres Programm) |
+| --- | --- | --- |
+| 1.2 (Standard) | 12 U/min, rund 12 mm/s | läuft in beide Richtungen |
+| 1.0 | 15 U/min | läuft mit Last in beide Richtungen: **die Grenze** |
+| 0.85 | 17 U/min | nur vorwärts |
+| 0.77 | 19 U/min | das Band bleibt mit Last stehen |
+
+```python
+belt = Conveyor(step_ms=1.0)
+```
+
+Werte unter 1.0 werden abgelehnt. `Conveyor(step_ms=0.9, allow_untested_speed=True)`
+gibt stattdessen nur eine Warnung aus.
+
+## Im eigenen Programm
+
+`run…()` wartet, bis der Lauf zu Ende ist. `start()` kehrt sofort zurück; danach
+muss `update()` mindestens alle 5 ms aufgerufen werden:
+
+```python
+with Conveyor() as belt:  # am Ende stromlos, auch nach einem Fehler
+    belt.start(FORWARD, minutes=2)
+    while belt.update():
+        pass  # eigene kurze Aufgaben
+```
+
+Spätere Bauteile wie Lichtschranke, Ampel, RFID-Leser, Laufsensor oder Greifer werden von
+`Component` abgeleitet. Enthalten ist davon noch keines. Als Beispiel eine
+Lichtschranke, die das Band anhält:
+
+```python
+from machine import Pin
+from conveyor import Component, Conveyor
+
+
+class LightBarrier(Component):
+    def __init__(self, pin):
+        self.input = Pin(pin, Pin.IN, Pin.PULL_UP)
+
+    def update(self, belt):
+        if self.input.value() == 0:
+            belt.stop()
+
+
+belt = Conveyor()
+belt.add(LightBarrier(15))
+belt.run_forward()
+```
+
+`belt.motors.position` zählt die Halbschritte (4096 je Umdrehung). Gezählt werden die
+ausgegebenen Schritte; ob die Motoren wirklich gefolgt sind, melden sie nicht.
+
+## PIO oder Software?
+
+Normalerweise erzeugt ein PIO-Zustandsautomat die Schritte. Hängt das Programm, schaltet
+er die Spulen von selbst ab. Dasselbe in reinem Python, zum Vergleich oder für andere Pins:
+
+```python
+from conveyor.drivers import SoftwareDriver
+
+belt = Conveyor(driver_class=SoftwareDriver)
+```
+
+Die Gründe stehen (auf Englisch) in [docs/pio-decision.md](docs/pio-decision.md).
+
+## Entwicklung
+
+Die Tests brauchen keine Hardware; Uhr, Pins und PIO werden nachgebildet.
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Mehr in [CONTRIBUTING.md](CONTRIBUTING.md), Änderungen in [CHANGELOG.md](CHANGELOG.md),
+Sicherheit in [SECURITY.md](SECURITY.md) (alle auf Englisch).
+[`sbom/`](sbom/conveyor-belt-controller.cdx.json) enthält eine Stückliste der Software in
+CycloneDX 1.7 mit einer Prüfsumme je Datei für den Pico.
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Das 3D-Modell wird getrennt unter
+CC BY-NC-SA 4.0 veröffentlicht.

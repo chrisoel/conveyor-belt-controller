@@ -1,0 +1,143 @@
+"""Stepper motors 28BYJ-48 on ULN2003 driver boards.
+
+A `StepperMotor` knows its pins and which way round it is mounted. A
+`MotorGroup` runs any number of them in lockstep: every step is one bit
+pattern for all pins together, so the motors cannot drift apart.
+"""
+
+from conveyor.drivers import Driver
+
+FORWARD = 1
+BACKWARD = -1
+
+HALF_STEPS_PER_REV = 4096  # output shaft of the 28BYJ-48, half-step mode
+
+DEFAULT_STEP_MS = 1.2  # 12 rpm
+FASTEST_TESTED_STEP_MS = 1.0  # 15 rpm: works both ways with load on the real belt
+SLOWEST_STEP_MS = 100.0
+
+# Coil patterns of one motor; bit 0 is IN1, bit 3 is IN4.
+HALF_STEPS = (0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 0b1001)
+
+# Soft start: begin with twice the step time (at most 4 ms), get 10 us faster per step.
+_RAMP_FACTOR = 2
+_RAMP_LIMIT_US = 4000
+_RAMP_DECREMENT_US = 10
+
+
+def step_time_us(step_ms: float, allow_untested: bool = False) -> int:
+    """Check a step time in milliseconds and convert it to microseconds."""
+    if not 0 < step_ms <= SLOWEST_STEP_MS:
+        raise ValueError("step_ms must be above 0 and at most %g" % SLOWEST_STEP_MS)
+    step_us = max(1, round(step_ms * 1000))
+    if step_us < round(FASTEST_TESTED_STEP_MS * 1000):
+        message = "step_ms=%g is faster than the tested limit of %g ms (15 rpm)" % (
+            step_ms,
+            FASTEST_TESTED_STEP_MS,
+        )
+        if not allow_untested:
+            raise ValueError(message)
+        print("WARNING: " + message + ", the belt may stall")
+    return step_us
+
+
+class StepPlan:
+    """Timing of one run: soft start, then constant speed for a number of steps.
+
+    `steps` is None for a continuous run. Only integers are used, so a run of
+    many hours is as exact as a short one (the Pico has 32-bit floats).
+    """
+
+    def __init__(self, step_us: int, duration_ms: int | None = None) -> None:
+        self.step_us = step_us
+        self._ramp_start_us = max(step_us, min(step_us * _RAMP_FACTOR, _RAMP_LIMIT_US))
+        self._delay_us = self._ramp_start_us
+        self.steps = None if duration_ms is None else self._steps_within(duration_ms * 1000)
+
+    def _steps_within(self, duration_us: int) -> int:
+        """Number of steps that fit into the duration, soft start included (at least one)."""
+        steps = 0
+        remaining = duration_us
+        while self._delay_us > self.step_us and remaining >= self._delay_us:
+            remaining -= self.next_delay_us()
+            steps += 1
+        ramp_finished = self._delay_us == self.step_us
+        self.restart_ramp()
+        if ramp_finished:
+            steps += remaining // self.step_us
+        return max(1, steps)
+
+    def next_delay_us(self) -> int:
+        """How long the next step lasts."""
+        delay = self._delay_us
+        if delay > self.step_us:
+            self._delay_us = max(self.step_us, delay - _RAMP_DECREMENT_US)
+        return delay
+
+    def restart_ramp(self) -> None:
+        """Start softly again, e.g. after the motors had to pause."""
+        self._delay_us = self._ramp_start_us
+
+
+class StepperMotor:
+    """One 28BYJ-48; `pins` are the GPIO numbers wired to IN1, IN2, IN3, IN4."""
+
+    def __init__(self, pins: tuple[int, int, int, int], inverted: bool = False) -> None:
+        if len(pins) != 4:
+            raise ValueError("a motor needs four pins (IN1 to IN4)")
+        self.pins = tuple(pins)
+        self.inverted = inverted
+
+    def pattern(self, phase: int) -> int:
+        """Coil pattern for phase 0 to 7 of the group."""
+        return HALF_STEPS[(-phase if self.inverted else phase) % 8]
+
+
+class MotorGroup:
+    """Motors that always move together, step by step."""
+
+    def __init__(self, motors: tuple[StepperMotor, ...], driver_class: type[Driver]) -> None:
+        self.motors = tuple(motors)
+        pins = tuple(pin for motor in self.motors for pin in motor.pins)
+        if len(set(pins)) != len(pins):
+            raise ValueError("a pin is used twice")
+        self.driver = driver_class(pins)
+        self._patterns = tuple(self._pattern(phase) for phase in range(8))
+        self._position = 0
+        self._direction = FORWARD
+        self.running = False
+
+    def _pattern(self, phase: int) -> int:
+        bits = 0
+        for index, motor in enumerate(self.motors):
+            bits |= motor.pattern(phase) << (4 * index)
+        return bits
+
+    @property
+    def position(self) -> int:
+        """Half steps since power-up, forward counts up, backward counts down."""
+        if self.running:
+            return self._position + self._direction * self.driver.steps_done
+        return self._position
+
+    def start(self, direction: int, plan: StepPlan) -> None:
+        """Start moving; `service()` must then be called regularly."""
+        if direction not in (FORWARD, BACKWARD):
+            raise ValueError("direction must be FORWARD (1) or BACKWARD (-1)")
+        self.stop()
+        self._direction = direction
+        # The coil phase continues where the last run ended, so nothing jumps.
+        self.driver.start(self._patterns, self._position % 8, direction, plan)
+        self.running = True
+
+    def service(self) -> bool:
+        """Keep the motors supplied with steps. Returns False when the run is over."""
+        if self.running and not self.driver.service():
+            self.stop()
+        return self.running
+
+    def stop(self) -> None:
+        """Stop at once and switch all coils off. May be called at any time."""
+        self.driver.release()
+        self._position = self.position
+        self.running = False
