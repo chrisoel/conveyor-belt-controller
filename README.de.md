@@ -19,12 +19,11 @@ Der Code gehört zu Version **V1.0** des Modells, nicht zur früheren V0.7.
 
 | | Echtes Band | Simulation |
 | --- | --- | --- |
-| Schrittfolge, Gegenlauf von Motor 2, sanfter Anlauf, 12 und 15 U/min | ja, mit dem **früheren Programm**, auf dem dieser Code beruht | ja |
-| **Dieser Code** mit PIO-Treiber bei 12 U/min, 10 s vorwärts und 10 s rückwärts | ja, Version 0.1.0 | ja |
-| `SLOW` und `FAST` mit diesem Code | **noch nicht** | ja |
-| Softwaretreiber | **noch nicht** | ja |
+| `SLOW`, `NORMAL` und `FAST` mit PIO-Treiber, je 6 s vorwärts und 6 s rückwärts | ja, Version 1.0 | ja |
+| `NORMAL` mit Softwaretreiber, 6 s vorwärts und 6 s rückwärts | ja, Version 1.0 | ja |
+| Anhalten mit `mpremote soft-reset` | ja, Version 1.0 | nein |
+| 15 U/min mit Last | nur mit dem **früheren Programm**, auf dem dieser Code beruht | nein |
 | Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
-| Anhalten mit `mpremote soft-reset` | **noch nicht** | nein |
 
 Verwendete MicroPython-Version: **1.29.0**, auf dem Pico 2 W und für die Tests am Rechner.
 
@@ -95,13 +94,13 @@ Mit Strg+X verlässt du die Eingabezeile.
 
 ## Tempo
 
-| Stufe | `speed` | `step_ms` | Tempo | Ergebnis am echten Band (früheres Programm) |
+| Stufe | `speed` | `step_ms` | Tempo | Ergebnis am echten Band |
 | --- | --- | --- | --- | --- |
-| langsam | `SLOW` | 2.4 | 6 U/min, rund 6 mm/s | **noch nicht erprobt** |
+| langsam | `SLOW` | 2.4 | 6 U/min, rund 6 mm/s | läuft in beide Richtungen |
 | normal (Standard) | `NORMAL` | 1.2 | 12 U/min, rund 12 mm/s | läuft in beide Richtungen |
-| schnell | `FAST` | 1.0 | 15 U/min, rund 15 mm/s | läuft mit Last in beide Richtungen: **die Grenze** |
-| – | – | 0.85 | 17 U/min | nur vorwärts |
-| – | – | 0.77 | 19 U/min | das Band bleibt mit Last stehen |
+| schnell | `FAST` | 1.0 | 15 U/min, rund 15 mm/s | läuft in beide Richtungen, mit Last im früheren Programm: **die Grenze** |
+| – | – | 0.85 | 17 U/min | nur vorwärts (früheres Programm) |
+| – | – | 0.77 | 19 U/min | das Band bleibt mit Last stehen (früheres Programm) |
 
 ```python
 from conveyor import FAST, SLOW, Conveyor

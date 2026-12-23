@@ -25,7 +25,7 @@ BACKWARD = -1
 
 HALF_STEPS_PER_REV = 4096  # output shaft of the 28BYJ-48, half-step mode
 
-FASTEST_TESTED_STEP_MS = 1.0  # 15 rpm: works both ways with load on the real belt
+FASTEST_TESTED_STEP_MS = 1.0  # 15 rpm: works both ways on the real belt
 SLOWEST_STEP_MS = 100.0
 
 # Fixed speeds, to be used like FORWARD and BACKWARD.
@@ -34,7 +34,7 @@ NORMAL = 2
 FAST = 3
 
 SPEED_STEP_MS = {
-    SLOW: 2.4,  # 6 rpm, not yet tried on the real belt
+    SLOW: 2.4,  # 6 rpm
     NORMAL: 1.2,  # 12 rpm
     FAST: FASTEST_TESTED_STEP_MS,  # 15 rpm
 }

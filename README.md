@@ -23,12 +23,11 @@ The code belongs to version **V1.0** of the model, not to the earlier V0.7.
 
 | | Real belt | Simulation |
 | --- | --- | --- |
-| Step sequence, opposite direction of motor 2, soft start, 12 and 15 rpm | yes, with the **earlier program** this code is based on | yes |
-| **This code** with the PIO driver at 12 rpm, 10 s forward and 10 s backward | yes, version 0.1.0 | yes |
-| `SLOW` and `FAST` with this code | **not yet** | yes |
-| Software driver | **not yet** | yes |
+| `SLOW`, `NORMAL` and `FAST` with the PIO driver, 6 s forward and 6 s backward each | yes, version 1.0 | yes |
+| `NORMAL` with the software driver, 6 s forward and 6 s backward | yes, version 1.0 | yes |
+| Stopping with `mpremote soft-reset` | yes, version 1.0 | no |
+| 15 rpm with load | only with the **earlier program** this code is based on | no |
 | Continuous runs over hours | **not yet** | one hour per driver |
-| Stopping with `mpremote soft-reset` | **not yet** | no |
 
 MicroPython version used: **1.29.0**, on the Pico 2 W and for the tests on the computer.
 
@@ -99,13 +98,13 @@ Leave the prompt with Ctrl+X.
 
 ## Speed
 
-| `speed` | `step_ms` | Speed | Result on the real belt (earlier program) |
+| `speed` | `step_ms` | Speed | Result on the real belt |
 | --- | --- | --- | --- |
-| `SLOW` | 2.4 | 6 rpm, about 6 mm/s | **not tried yet** |
+| `SLOW` | 2.4 | 6 rpm, about 6 mm/s | works both ways |
 | `NORMAL` (default) | 1.2 | 12 rpm, about 12 mm/s | works both ways |
-| `FAST` | 1.0 | 15 rpm, about 15 mm/s | works both ways with load: **the limit** |
-| – | 0.85 | 17 rpm | forward only |
-| – | 0.77 | 19 rpm | belt stalls with load |
+| `FAST` | 1.0 | 15 rpm, about 15 mm/s | works both ways, with load in the earlier program: **the limit** |
+| – | 0.85 | 17 rpm | forward only (earlier program) |
+| – | 0.77 | 19 rpm | belt stalls with load (earlier program) |
 
 ```python
 from conveyor import FAST, SLOW, Conveyor

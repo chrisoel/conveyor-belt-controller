@@ -10,6 +10,12 @@ features and fixes.
 
 - MicroPython version used (1.29.0) in the READMEs, the file headers and the SBOM.
 
+### Changed
+
+- Version 1.0 tried on the real belt, 6 s forward and backward each: `SLOW`,
+  `NORMAL` and `FAST` with the PIO driver, `NORMAL` with the software driver;
+  also stopping with `mpremote soft-reset`. Runs over hours are still open.
+
 ## [1.0] – 2026-12-23
 
 First published version. The code does the same as 0.2.0; the READMEs now contain a
