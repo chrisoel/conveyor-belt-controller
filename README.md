@@ -11,6 +11,10 @@ technicians. A Raspberry Pi Pico 2 W drives two 28BYJ-48 stepper motors in locks
 
 **🖨️ Print files and assembly guide: [Conveyor Belt on Printables](https://www.printables.com/model/1953231-conveyor-belt-v10-screwless-3d-printed-training-mo)**
 
+[![Video: the conveyor belt in action](docs/video.jpg)](https://youtu.be/ZipeTHm-qhY)
+
+**[▶️ Watch the conveyor belt on YouTube](https://youtu.be/ZipeTHm-qhY)**
+
 The code belongs to version **V1.0** of the model, not to the earlier V0.7.
 
 - Run forward or backward, continuously or for seconds, minutes or hours
@@ -27,6 +31,7 @@ The code belongs to version **V1.0** of the model, not to the earlier V0.7.
 | `NORMAL` with the software driver, 6 s forward and 6 s backward | yes, version 1.0 | yes |
 | Stopping with `mpremote soft-reset` | yes, version 1.0 | no |
 | 15 rpm with load | only with the **earlier program** this code is based on | no |
+| `NORMAL` with the PIO driver, 5 min forward and 5 min backward | yes, version 1.0 | yes |
 | Continuous runs over hours | **not yet** | one hour per driver |
 
 MicroPython version used: **1.29.0**, on the Pico 2 W and for the tests on the computer.

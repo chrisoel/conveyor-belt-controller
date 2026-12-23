@@ -7,6 +7,10 @@ Techniker. Ein Raspberry Pi Pico 2 W treibt zwei Schrittmotoren 28BYJ-48 im Glei
 
 **🖨️ Druckdateien und Aufbauanleitung: [Förderband auf Printables](https://www.printables.com/model/1953231-conveyor-belt-v10-screwless-3d-printed-training-mo)**
 
+[![Video: das Förderband in Bewegung](docs/video.jpg)](https://youtu.be/ZipeTHm-qhY)
+
+**[▶️ Das Förderband auf YouTube ansehen (Einblendungen auf Englisch)](https://youtu.be/ZipeTHm-qhY)**
+
 Der Code gehört zu Version **V1.0** des Modells, nicht zur früheren V0.7.
 
 - Vorwärts oder rückwärts, im Dauerlauf oder für Sekunden, Minuten oder Stunden
@@ -23,6 +27,7 @@ Der Code gehört zu Version **V1.0** des Modells, nicht zur früheren V0.7.
 | `NORMAL` mit Softwaretreiber, 6 s vorwärts und 6 s rückwärts | ja, Version 1.0 | ja |
 | Anhalten mit `mpremote soft-reset` | ja, Version 1.0 | nein |
 | 15 U/min mit Last | nur mit dem **früheren Programm**, auf dem dieser Code beruht | nein |
+| `NORMAL` mit PIO-Treiber, 5 min vorwärts und 5 min rückwärts | ja, Version 1.0 | ja |
 | Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
 
 Verwendete MicroPython-Version: **1.29.0**, auf dem Pico 2 W und für die Tests am Rechner.
