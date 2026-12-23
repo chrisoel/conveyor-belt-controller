@@ -75,7 +75,7 @@ def header(path: Path, source: str) -> str:
     if path.parent.name in ON_THE_PICO:
         lines += [
             "Hardware: Raspberry Pi Pico 2 W, two 28BYJ-48 motors with ULN2003 drivers",
-            "MicroPython: checked with 1.29.0 (Unix port, simulated pins)",
+            "MicroPython: 1.29.0, on the Pico 2 W and as Unix port",
         ]
     lines += [
         f"SPDX-FileCopyrightText: {owner.group(1)}",

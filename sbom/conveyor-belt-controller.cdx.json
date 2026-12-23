@@ -38,7 +38,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e78f54334f5a836692df0ee2494657faf0303a43fa464f8883ad8792888c5edf"
+          "content": "4a965d08284187be13be29ca29f6a4de62d165f4650ea3873e71d076af60e12b"
         }
       ],
       "licenses": [
@@ -56,7 +56,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "daa6665a5d70979b20f7bb7accf49881ae6b45eaf1126efccf707e09f6f33da5"
+          "content": "691bf3f950057ab76b50a8882b0b963e9261e5580fc5b247ebe19cfd9a9ae3ac"
         }
       ],
       "licenses": [
@@ -74,7 +74,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "053c9f87a32f76f2a3a69b5142d9c00d22d3aa623101f76388a326b5692ddf0e"
+          "content": "2dcec394ca3b917db6e59e23633f972b6ad6155863c4c9781b9906c64e714e78"
         }
       ],
       "licenses": [
@@ -92,7 +92,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3383ba170a2cc8d303363be6746c0d0c10cb4c1379974e867c533e86d342a2e2"
+          "content": "786d8549faeac92f404cbed032c21fe03f3daead8cf0ba5c42007d6801fad336"
         }
       ],
       "licenses": [
@@ -110,7 +110,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3a9dd06f7e49fcc134da6c184838920937ac5003a5f74ea4f0018f4db62e8fc6"
+          "content": "414a3aba4ba1474c6b84b8eb1ea0cc12cbca1c6c1c0db814aaa09fbadad5d8fb"
         }
       ],
       "licenses": [
@@ -128,7 +128,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "14e38fb9f186727a81458d3c9bf83131f1b87dec276ff0e88295e86b1b7a8541"
+          "content": "d4af7e31bc3a00c8e530fb15c6968b2cef5fe8aff223876173f593d8b78a8358"
         }
       ],
       "licenses": [
@@ -143,7 +143,8 @@
       "type": "firmware",
       "bom-ref": "micropython",
       "name": "micropython",
-      "description": "Required on the Pico 2 W, not part of this repository.",
+      "version": "1.29.0",
+      "description": "Required on the Pico 2 W, not part of this repository; tested version.",
       "scope": "excluded",
       "licenses": [
         {

@@ -54,7 +54,8 @@ def build_sbom() -> dict:
         "type": "firmware",
         "bom-ref": "micropython",
         "name": "micropython",
-        "description": "Required on the Pico 2 W, not part of this repository.",
+        "version": "1.29.0",
+        "description": "Required on the Pico 2 W, not part of this repository; tested version.",
         "scope": "excluded",
         "licenses": [{"license": {"id": "MIT"}}],
         "externalReferences": [

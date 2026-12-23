@@ -26,6 +26,8 @@ Der Code gehört zu Version **V1.0** des Modells, nicht zur früheren V0.7.
 | Dauerlauf über Stunden | **noch nicht** | eine Stunde je Treiber |
 | Anhalten mit `mpremote soft-reset` | **noch nicht** | nein |
 
+Verwendete MicroPython-Version: **1.29.0**, auf dem Pico 2 W und für die Tests am Rechner.
+
 Bleib bei den ersten Läufen am Band. Es ist ein Trainingsmodell; der Stopp in der
 Software ist **kein Not-Halt**. Sicher steht das Band erst, wenn die
 5-V-Versorgung abgeschaltet ist.
@@ -47,6 +49,7 @@ Software ist **kein Not-Halt**. Sicher steht das Band erst, wenn die
 ## Aufspielen
 
 1. [MicroPython für den Pico 2 W](https://micropython.org/download/RPI_PICO2_W/) installieren.
+   Getestet mit Version **1.29.0**; andere Versionen sind nicht erprobt.
 2. Das Übertragungsprogramm auf dem Rechner installieren: `pip install mpremote`
 3. Dieses Repository herunterladen, ein Terminal in seinem Ordner öffnen und das Paket kopieren:
 

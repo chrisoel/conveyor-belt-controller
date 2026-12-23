@@ -6,6 +6,10 @@ features and fixes.
 
 ## [Unreleased]
 
+### Added
+
+- MicroPython version used (1.29.0) in the READMEs, the file headers and the SBOM.
+
 ## [1.0] – 2026-12-23
 
 First published version. The code does the same as 0.2.0; the READMEs now contain a

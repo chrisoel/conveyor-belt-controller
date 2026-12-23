@@ -7,7 +7,7 @@
 # Date: 2026-12-23
 # Repository: https://github.com/chrisoel/conveyor-belt-controller
 # Hardware: Raspberry Pi Pico 2 W, two 28BYJ-48 motors with ULN2003 drivers
-# MicroPython: checked with 1.29.0 (Unix port, simulated pins)
+# MicroPython: 1.29.0, on the Pico 2 W and as Unix port
 # SPDX-FileCopyrightText: 2026 chrisoel
 # SPDX-License-Identifier: MIT
 

@@ -30,6 +30,8 @@ The code belongs to version **V1.0** of the model, not to the earlier V0.7.
 | Continuous runs over hours | **not yet** | one hour per driver |
 | Stopping with `mpremote soft-reset` | **not yet** | no |
 
+MicroPython version used: **1.29.0**, on the Pico 2 W and for the tests on the computer.
+
 Please stay with the belt during the first runs. This is a training model;
 stopping in software is **not an emergency stop**. To stop reliably, switch off
 the 5 V supply.
@@ -51,6 +53,7 @@ the 5 V supply.
 ## Installation
 
 1. Install [MicroPython for the Pico 2 W](https://micropython.org/download/RPI_PICO2_W/).
+   Tested with version **1.29.0**; other versions have not been tried.
 2. Install the transfer tool on your computer: `pip install mpremote`
 3. Download this repository, open a terminal in its folder and copy the package:
 
