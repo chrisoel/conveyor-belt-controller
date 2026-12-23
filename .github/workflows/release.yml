@@ -27,7 +27,7 @@ jobs:
       - name: Pack
         run: |
           mkdir assets
-          zip -r assets/conveyor-belt-controller.zip conveyor examples README.md README.de.md LICENSE
+          zip -r assets/conveyor-belt-controller.zip conveyor examples docs README.md README.de.md LICENSE
           cp sbom/conveyor-belt-controller.cdx.json assets/
           cd assets && sha256sum -- * > SHA256SUMS
       - name: Build provenance attestation

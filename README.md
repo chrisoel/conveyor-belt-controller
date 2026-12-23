@@ -184,6 +184,14 @@ for the Pico.
 
 chrisoel, with Claude Code (Anthropic) as co-author.
 
+## ☕ Support
+
+The code is free and will stay free. If it helped you and you would like to support my
+work: **[buymeacoffee.com/choebs](https://buymeacoffee.com/choebs)**
+
+<a href="https://buymeacoffee.com/choebs"><img src="docs/qr-buymeacoffee.png"
+alt="QR code for buymeacoffee.com/choebs" width="160"></a>
+
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The 3D model is published separately

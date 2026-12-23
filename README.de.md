@@ -180,6 +180,14 @@ CycloneDX 1.7 mit einer Prüfsumme je Datei für den Pico.
 
 chrisoel, mit Claude Code (Anthropic) als Co-Autor.
 
+## ☕ Unterstützen
+
+Der Code ist kostenlos und bleibt es. Wenn er dir geholfen hat und du meine Arbeit
+wertschätzen möchtest: **[buymeacoffee.com/choebs](https://buymeacoffee.com/choebs)**
+
+<a href="https://buymeacoffee.com/choebs"><img src="docs/qr-buymeacoffee.png"
+alt="QR-Code zu buymeacoffee.com/choebs" width="160"></a>
+
 ## Lizenz
 
 Der Code steht unter der [MIT-Lizenz](LICENSE). Das 3D-Modell wird getrennt unter
