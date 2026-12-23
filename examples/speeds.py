@@ -3,7 +3,7 @@
 # Purpose: The three fixed speeds one after the other, forward, 10 seconds each.
 # Author: chrisoel
 # Co-author: Claude Code (Anthropic)
-# Version: 0.2.0
+# Version: 1.0
 # Date: 2026-12-23
 # Repository: https://github.com/chrisoel/conveyor-belt-controller
 # Hardware: Raspberry Pi Pico 2 W, two 28BYJ-48 motors with ULN2003 drivers

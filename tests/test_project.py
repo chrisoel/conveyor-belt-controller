@@ -3,7 +3,7 @@
 # Purpose: The project files must fit together: version, pinned tools, SBOM.
 # Author: chrisoel
 # Co-author: Claude Code (Anthropic)
-# Version: 0.2.0
+# Version: 1.0
 # Date: 2026-12-23
 # Repository: https://github.com/chrisoel/conveyor-belt-controller
 # SPDX-FileCopyrightText: 2026 chrisoel

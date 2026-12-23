@@ -1,6 +1,6 @@
 [project]
 name = "conveyor-belt-controller"
-version = "0.2.0"
+version = "1.0"
 description = "MicroPython controller for the 3D-printed Conveyor Belt V1.0: two 28BYJ-48 stepper motors on a Raspberry Pi Pico 2 W."
 readme = "README.md"
 license = "MIT"

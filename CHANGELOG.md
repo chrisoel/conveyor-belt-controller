@@ -1,9 +1,18 @@
 # Changelog
 
 All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-the versions follow [Semantic Versioning](https://semver.org/).
+from 1.0 on, versions are `MAJOR.MINOR`: major for incompatible changes, minor for new
+features and fixes.
 
 ## [Unreleased]
+
+## [1.0] – 2026-12-23
+
+First published version. The code does the same as 0.2.0.
+
+Tried on the real belt: PIO driver at 12 rpm, 10 s forward and 10 s backward
+(with 0.1.0). Not yet tried there: `SLOW` and `FAST`, the software driver,
+continuous runs and stopping with `mpremote soft-reset`.
 
 ## [0.2.0] – 2026-12-23
 

@@ -6,9 +6,9 @@
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "conveyor-belt-controller@0.2.0",
+      "bom-ref": "conveyor-belt-controller@1.0",
       "name": "conveyor-belt-controller",
-      "version": "0.2.0",
+      "version": "1.0",
       "description": "MicroPython controller for the 3D-printed Conveyor Belt V1.0: two 28BYJ-48 stepper motors on a Raspberry Pi Pico 2 W.",
       "licenses": [
         {
@@ -33,7 +33,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4f7a3cf02124fe895550090b42e190a84aef50450ef451216a227f131bfea6a8"
+          "content": "e78f54334f5a836692df0ee2494657faf0303a43fa464f8883ad8792888c5edf"
         }
       ],
       "licenses": [
@@ -51,7 +51,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bc2a82f34f39f21ee2583f0c6f3572d0eeccd73a7149b9c370b32d1e6334033c"
+          "content": "daa6665a5d70979b20f7bb7accf49881ae6b45eaf1126efccf707e09f6f33da5"
         }
       ],
       "licenses": [
@@ -69,7 +69,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e00d8532891ebaf065d7ebc722ce95b9d8c888a1f55f5969b678c4fd6fd90529"
+          "content": "053c9f87a32f76f2a3a69b5142d9c00d22d3aa623101f76388a326b5692ddf0e"
         }
       ],
       "licenses": [
@@ -87,7 +87,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "62445c6ba491cb97021bcd9f1bcdac1644c8cc367351d26081d2662d14b4e096"
+          "content": "3383ba170a2cc8d303363be6746c0d0c10cb4c1379974e867c533e86d342a2e2"
         }
       ],
       "licenses": [
@@ -105,7 +105,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "88e6fce729689b784b0d966b80134e7eed139aad26550d666305691e21293fd8"
+          "content": "3a9dd06f7e49fcc134da6c184838920937ac5003a5f74ea4f0018f4db62e8fc6"
         }
       ],
       "licenses": [
@@ -123,7 +123,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "666171a636434c17004f26966706d6bab8b2990b592b153f7bc183a1bdca864d"
+          "content": "14e38fb9f186727a81458d3c9bf83131f1b87dec276ff0e88295e86b1b7a8541"
         }
       ],
       "licenses": [
@@ -157,7 +157,7 @@
   ],
   "dependencies": [
     {
-      "ref": "conveyor-belt-controller@0.2.0",
+      "ref": "conveyor-belt-controller@1.0",
       "dependsOn": [
         "conveyor/__init__.py",
         "conveyor/belt.py",

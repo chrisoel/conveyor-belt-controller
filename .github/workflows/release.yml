@@ -31,6 +31,8 @@ jobs:
           cp sbom/conveyor-belt-controller.cdx.json assets/
           cd assets && sha256sum -- * > SHA256SUMS
       - name: Build provenance attestation
+        # Not available for private repositories.
+        if: ${{ !github.event.repository.private }}
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: assets/*
