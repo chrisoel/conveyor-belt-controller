@@ -5,7 +5,7 @@
 MicroPython-Code für das 3D-gedruckte **Förderband V1.0**, ein Trainingsmodell für
 Techniker. Ein Raspberry Pi Pico 2 W treibt zwei Schrittmotoren 28BYJ-48 im Gleichtakt an.
 
-**🖨️ Druckdateien und Aufbauanleitung: [Förderband auf Printables](https://www.printables.com/model/1953231-conveyor-belt-modular-3d-printed-training-model-fo)**
+**🖨️ Druckdateien und Aufbauanleitung: [Förderband auf Printables](https://www.printables.com/model/1953231-conveyor-belt-v10-screwless-3d-printed-training-mo)**
 
 Der Code gehört zu Version **V1.0** des Modells, nicht zur früheren V0.7.
 
@@ -197,5 +197,5 @@ alt="QR-Code zu buymeacoffee.com/choebs" width="160"></a>
 ## Lizenz
 
 Der Code steht unter der [MIT-Lizenz](LICENSE). Das 3D-Modell wird getrennt auf
-[Printables](https://www.printables.com/model/1953231-conveyor-belt-modular-3d-printed-training-model-fo)
+[Printables](https://www.printables.com/model/1953231-conveyor-belt-v10-screwless-3d-printed-training-mo)
 unter CC BY-NC-SA 4.0 veröffentlicht.

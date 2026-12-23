@@ -9,6 +9,7 @@ features and fixes.
 ### Added
 
 - MicroPython version used (1.29.0) in the READMEs, the file headers and the SBOM.
+- New address of the 3D model on Printables.
 
 ### Changed
 
